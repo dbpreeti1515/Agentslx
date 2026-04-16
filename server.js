@@ -73,7 +73,7 @@ app.post('/api/agent-response', async (req, res) => {
         }
       ],
 
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-20b",
       response_format: { type: "json_object" }
     });
 
