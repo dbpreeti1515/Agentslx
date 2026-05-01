@@ -1,0 +1,239 @@
+import os
+from weasyprint import HTML
+
+# Content for the Project Proposal Template
+html_content = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+            background-color: #ffffff;
+            @bottom-right {
+                content: "Page " counter(page) " of " counter(pages);
+                font-size: 9pt;
+                color: #666;
+            }
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .header-banner {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            padding: 40px;
+            text-align: left;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+        .header-banner h1 {
+            margin: 0;
+            font-size: 26pt;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .header-banner p {
+            margin: 10px 0 0 0;
+            font-size: 12pt;
+            opacity: 0.8;
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 16pt;
+            border-left: 5px solid #3498db;
+            padding-left: 12px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        h3 {
+            color: #2980b9;
+            font-size: 13pt;
+            margin-top: 20px;
+        }
+        p, li {
+            font-size: 10.5pt;
+            text-align: justify;
+        }
+        .content-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .placeholder {
+            color: #95a5a6;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+            text-align: left;
+            padding: 12px;
+            font-size: 10pt;
+        }
+        td {
+            border: 1px solid #ecf0f1;
+            padding: 12px;
+            font-size: 10pt;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .stakeholder-card {
+            border: 1px solid #dcdde1;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-banner">
+        <h1>Project Proposal</h1>
+        <p>Prepared for: [Client Name] | Date: [Current Date]</p>
+    </div>
+
+    <section>
+        <h2>1. Executive Summary</h2>
+        <div class="content-block">
+            <p class="placeholder">[Provide a high-level overview of the project. Focus on the 'Value Proposition'. Why should the client invest in this project now? Summarize the problem, the proposed solution, and the expected business impact or ROI in 2-3 concise paragraphs.]</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Stakeholders</h2>
+        <p>Key individuals and groups involved in or impacted by this project:</p>
+        <div class="stakeholder-card">
+            <strong>Internal (Provider):</strong> [Project Manager, Tech Lead, Sales Exec]
+        </div>
+        <div class="stakeholder-card">
+            <strong>External (Client):</strong> [Sponsor, Product Owner, End Users, IT Dept]
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Project Objectives</h2>
+        <div class="content-block">
+            <p>The primary goals of this project are:</p>
+            <ul>
+                <li><span class="placeholder">[Objective 1: e.g., Increase user engagement by 30% within 6 months]</span></li>
+                <li><span class="placeholder">[Objective 2: e.g., Automate manual data entry to save 15 man-hours per week]</span></li>
+                <li><span class="placeholder">[Objective 3: e.g., Migrate legacy systems to a secure, scalable cloud infrastructure]</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Problem Statement</h2>
+        <div class="content-block">
+            <p><strong>The Challenge:</strong></p>
+            <p class="placeholder">[Describe the current 'pain points' the client is facing. Use data if possible. E.g., "The current manual recovery process leads to a 12% error rate and delayed invoice processing cycles of 45+ days."]</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Solution Statement</h2>
+        <div class="content-block">
+            <p><strong>The Strategic Approach:</strong></p>
+            <p class="placeholder">[Explain how your proposed IT solution addresses the specific problems listed above. Highlight the innovation—e.g., AI-driven automation, real-time analytics, or seamless API integration.]</p>
+        </div>
+    </section>
+
+    <section style="page-break-before: always;">
+        <h2>6. Scope of the Work</h2>
+        <div class="content-block">
+            <p>This proposal covers the following phases and deliverables:</p>
+            <table>
+                <tr>
+                    <th>Phase</th>
+                    <th>Deliverables / Activities</th>
+                </tr>
+                <tr>
+                    <td><strong>Discovery</strong></td>
+                    <td>Requirement gathering, UI/UX Wireframing, Tech Architecture.</td>
+                </tr>
+                <tr>
+                    <td><strong>Development</strong></td>
+                    <td>Frontend/Backend coding, API integration, Database setup.</td>
+                </tr>
+                <tr>
+                    <td><strong>Testing</strong></td>
+                    <td>QA, User Acceptance Testing (UAT), Bug fixing.</td>
+                </tr>
+                <tr>
+                    <td><strong>Deployment</strong></td>
+                    <td>Production environment setup, Launch, Training.</td>
+                </tr>
+            </table>
+            <p><em>*Items not listed above are considered out of scope unless documented in a change request.</em></p>
+        </div>
+    </section>
+
+    <section>
+        <h2>7. Detailed Feature Listing</h2>
+        <div class="content-block">
+            <p>Technical and functional features included in the build:</p>
+            <ul>
+                <li><strong>Core Feature A:</strong> [Detailed description of functionality]</li>
+                <li><strong>Core Feature B:</strong> [Detailed description of functionality]</li>
+                <li><strong>Integration X:</strong> [External services/APIs involved]</li>
+                <li><strong>Security:</strong> [Data encryption, Auth protocols, etc.]</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>8. Stakeholder-Wise Feature Listing</h2>
+        <p>How the solution delivers specific value to different groups:</p>
+        <table>
+            <tr>
+                <th>Stakeholder Group</th>
+                <th>Relevant Features / Benefits</th>
+            </tr>
+            <tr>
+                <td><strong>Executive / Mgmt</strong></td>
+                <td>Analytics Dashboard, ROI Reports, High-level Performance Tracking.</td>
+            </tr>
+            <tr>
+                <td><strong>Operations Lead</strong></td>
+                <td>Workflow Automation, User Management, Task Assignment tools.</td>
+            </tr>
+            <tr>
+                <td><strong>End Users</strong></td>
+                <td>Mobile-responsive UI, Real-time Notifications, Simplified Input forms.</td>
+            </tr>
+            <tr>
+                <td><strong>IT / Technical</strong></td>
+                <td>Clean API Documentation, Secure Cloud Infrastructure, Log monitoring.</td>
+            </tr>
+        </table>
+    </section>
+
+</body>
+</html>
+"""
+
+# Save HTML and convert to PDF
+output_html = "proposal_template.html"
+output_pdf = "project_proposal_template_2026.pdf"
+
+with open(output_html, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+HTML(filename=output_html).write_pdf(output_pdf)
